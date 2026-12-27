@@ -462,8 +462,14 @@ do_jobInfoReq(XDR *xdrs,
     struct jobOutputHead    outputHead = {&jobInfoHead, {0}};
     struct output_schema   *schema = NULL;
     int                     requestOptions = 0;
+    
     if (logclass & (LC_TRACE | LC_COMM))
         ls_syslog(LOG_DEBUG, "%s: Entering this routine...; channel=%d", fname,chfd);
+
+    /* debug: dump job lists before answering a bjobs request */
+    dumpJobListJobs(SJL, fname);
+    dumpJobListJobs(MJL, fname);
+    dumpJobListJobs(PJL, fname);
 
     memset(&jobInfoReq, 0, sizeof(struct jobInfoReq));
 
