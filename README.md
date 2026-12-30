@@ -12,7 +12,7 @@ Everyone is welcomed to feed back via git issue.
 
 **Volclava 2.2.1** - Public Release
 
-This version is built from the master branch with source code tagged as `2.2.1`.(So far v2.2.1 is in internal beta testing, suspend to merge to master branch)
+This version is built from the master branch with source code tagged as `2.2.1`.
 
 For detailed release notes and updates, please visit: [Release Notes](https://github.com/bytedance/volclava/releases)
 
@@ -149,4 +149,4 @@ The following article offers plentiful user and administrator operation guides, 
 ## Contact Us
 We welcome inquiries and collaboration opportunities regarding the advanced applications of our scheduler, such as developing new features and coming up with new product design. Let's jointly promote the growth of VolcLava. Please feel free to contact us at volclava@picoheart.com
 
-&copy; Copyright (C) 2021-2026 ByteDance Ltd. and/or its affiliates
+&copy; Copyright (C) 2021-2027 ByteDance Ltd. and/or its affiliates

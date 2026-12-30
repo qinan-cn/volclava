@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2021-2026 Bytedance Ltd. and/or its affiliates
+# Copyright (C) 2021-2027 Bytedance Ltd. and/or its affiliates
 # Copyright (C) 2011-2012 David Bigagli
 # Copyright (C) 2007 Platform Computing Inc.
 #
@@ -54,7 +54,7 @@ Summary: volclava Distributed Batch Scheduler
 Name: volclava
 Version: %{version}
 # Release: 0.b.%{build_timestamp}
-Release: %{release}.b.20261030
+Release: %{release}.20270104
 License: GPLv2
 Group: Applications/Productivity
 Vendor: volclava foundation
@@ -522,18 +522,28 @@ fi
 %dir %attr(0755,%{VOLCADMIN},%{VOLCADMIN}) %{_volclavatop}/work/logdir
 
 %changelog
-* Fri Oct 30 2026 Releasing volclava 2.2.1-beta by Bytedance Ltd. and/or its affiliates
-- Support general resource allocation limits defined in lsb.resources with the
-  blimits command and detailed pending reasons;
+* Mon Jan 4 2027 Releasing volclava 2.2.1 by Bytedance Ltd. and/or its affiliates
+- Support general resource allocation limits defined in lsb.resources with
+  the blimits command and detailed pending reasons;
 - Accelerate historical job queries with bhist-speedup module, a SQLite-backed
   bhist;
 - Support bsub -cwd and bmod -cwd/-cwdn;
 - Support queue-level idle_factor to calculate slots/cpu usage;
 - Support bjobs -o exit_code/jobindex/max_mem/avg_mem fields;
 - Support lsadmin/badmin showconf to dump the active configuration;
+- Enhanced volcinstall.sh pre-check to detect and report failed package
+  installations upfront, rather than failing later during compilation;
 - Fixed daemon umask being permanently changed by umask();
 - Fixed an incorrect host leftRusageMem value causing jobs to stay unschedulable
   despite sufficient host memory;
+- Fixed lsload/lshosts columns overlapping when values are large; values are now
+  shown in easy-to-read units (M/G/T);
+- Fixed mbatchd crash after an upgrade when the event log is switched;
+- Fixed a job showing an "exited" status after it finished successfully when
+  sbatchd restarts on the execution host;
+- Fixed mbatchd memory leak when answering user information queries;
+- Fixed an issue where daemon log files were created with root ownership
+  instead of being owned by the cluster administrator;
 * Tue Sep 1 2026 Releasing volclava 2.2 by Bytedance Ltd. and/or its affiliates
 - upgrade volclava to version 2.2.0
 * Tue Jun 30 2026 Releasing volclava 2.2 beta by Bytedance Ltd. and/or its affiliates

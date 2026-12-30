@@ -1,21 +1,31 @@
-2026-10-30  Nan Qi <qinan.cn@bytedance.com>
-	    Yinkai Lu <luyinkai@bytedance.com>
+2027-01-04  Nan Qi <qinan.cn@bytedance.com>
 	    Mingze Li <limingze.jiayou@bytedance.com>
+	    Yinkai Lu <luyinkai@bytedance.com>
 
-	* unrelease volclava 2.2.1-beta.
+	* release volclava 2.2.1.
 
 	* Summary of changes:
-	1. Support general resource allocation limits defined in lsb.resources with the
-	   blimits command and detailed pending reasons;
+	1. Support general resource allocation limits defined in lsb.resources with
+	   the blimits command and detailed pending reasons;
 	2. Accelerate historical job queries with bhist-speedup module, a SQLite-backed
 	   bhist;
 	3. Support bsub -cwd and bmod -cwd/-cwdn;
 	4. Support queue-level idle_factor to calculate slots/cpu usage;
 	5. Support bjobs -o exit_code/jobindex/max_mem/avg_mem fields;
 	6. Support lsadmin/badmin showconf to dump the active configuration;
-	7. Fixed daemon umask being permanently changed by umask();
-	8. Fixed an incorrect host leftRusageMem value causing jobs to stay
+	7. Enhanced volcinstall.sh pre-check to detect and report failed package
+	   installations upfront, rather than failing later during compilation;
+	8. Fixed daemon umask being permanently changed by umask();
+	9. Fixed an incorrect host leftRusageMem value causing jobs to stay
 	   unschedulable despite sufficient host memory;
+	10. Fixed lsload/lshosts columns overlapping when values are large; values are
+	    now shown in easy-to-read units (M/G/T);
+	11. Fixed mbatchd crash after an upgrade when the event log is switched;
+	12. Fixed a job showing an "exited" status after it finished successfully
+	    when sbatchd restarts on the execution host;
+	13. Fixed mbatchd memory leak when answering user information queries;
+	14. Fixed an issue where daemon log files were created with root ownership
+	   instead of being owned by the cluster administrator;
 
 2026-09-1  Nan Qi <qinan.cn@bytedance.com>
 	   Mingze Li <limingze.jiayou@bytedance.com>

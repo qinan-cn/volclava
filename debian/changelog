@@ -1,4 +1,4 @@
-volclava (2.2-1.b.20261030) UNRELEASE; urgency=medium
+volclava (2.2-1.20270104) RELEASED; urgency=medium
 
   * Support general resource allocation limits defined in lsb.resources with
     the blimits command and detailed pending reasons;
@@ -8,11 +8,21 @@ volclava (2.2-1.b.20261030) UNRELEASE; urgency=medium
   * Support queue-level idle_factor to calculate slots/cpu usage;
   * Support bjobs -o exit_code/jobindex/max_mem/avg_mem fields;
   * Support lsadmin/badmin showconf to dump the active configuration;
+  * Enhanced volcinstall.sh pre-check to detect and report failed package
+    installations upfront, rather than failing later during compilation;
   * Fixed daemon umask being permanently changed by umask();
   * Fixed an incorrect host leftRusageMem value causing jobs to stay
     unschedulable despite sufficient host memory;
+  * Fixed lsload/lshosts columns overlapping when values are large; values are
+    now shown in easy-to-read units (M/G/T);
+  * Fixed mbatchd crash after an upgrade when the event log is switched;
+  * Fixed a job showing an "exited" status after it finished successfully
+    when sbatchd restarts on the execution host;
+  * Fixed mbatchd memory leak when answering user information queries;
+  * Fixed an issue where daemon log files were created with root ownership
+    instead of being owned by the cluster administrator;
 
- -- Nan Qi <qinan.cn@bytedance.com>  Mon, 27 Oct 2026 18:00:00 +0800
+ -- Nan Qi <qinan.cn@bytedance.com>  Mon, 04 Jan 2027 18:00:00 +0800
 
 volclava (2.2-0.20260901) RELEASED; urgency=medium
   * Fixed an issue where the interactive job working directory size could not be resized.
